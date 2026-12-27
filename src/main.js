@@ -274,31 +274,78 @@ document.querySelectorAll(".copy-button").forEach((button) => {
   });
 });
 
-// 데모 방명록: localStorage 저장. 실제 서비스는 Supabase 연결 필요.
-const STORAGE_KEY = "wedding-invitation-guestbook";
-function renderGuestbook() {
-  const entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+// 공유 방명록: Supabase REST API 연동
+const SUPABASE_URL = (import.meta.env?.VITE_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+const SUPABASE_KEY = (import.meta.env?.VITE_SUPABASE_ANON_KEY || "").trim();
+const GUESTBOOK_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/guestbook` : "";
+
+function getSupabaseHeaders(extra = {}) {
+  return {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    "Content-Type": "application/json",
+    ...extra
+  };
+}
+
+function renderGuestbookEntries(entries) {
   $("#guestbookList").innerHTML = entries.map((entry) => `
     <article class="guest-entry">
       <strong>${escapeHtml(entry.name)}</strong>
       <p>${escapeHtml(entry.message).replaceAll("\n", "<br>")}</p>
-      <small>${new Date(entry.createdAt).toLocaleDateString("ko-KR")}</small>
+      <small>${new Date(entry.created_at).toLocaleDateString("ko-KR")}</small>
     </article>
   `).join("");
 }
-$("#guestbookForm").addEventListener("submit", (event) => {
+
+async function loadGuestbook() {
+  if (!GUESTBOOK_ENDPOINT || !SUPABASE_KEY) {
+    $("#guestbookList").innerHTML = `<p class="guestbook-notice">Supabase 환경변수가 아직 연결되지 않았습니다.</p>`;
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${GUESTBOOK_ENDPOINT}?select=id,name,message,created_at&order=created_at.desc&limit=50`,
+      { headers: getSupabaseHeaders() }
+    );
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const entries = await response.json();
+    renderGuestbookEntries(entries);
+  } catch (error) {
+    console.error("[Guestbook load]", error);
+    toast("방명록을 불러오지 못했습니다.");
+  }
+}
+
+$("#guestbookForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const name = $("#guestName").value.trim();
   const message = $("#guestMessage").value.trim();
   if (!name || !message) return;
-  const entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  entries.unshift({ name, message, createdAt: new Date().toISOString() });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 50)));
-  $("#guestbookForm").reset();
-  renderGuestbook();
-  toast("축하 메시지를 저장했습니다.");
+
+  if (!GUESTBOOK_ENDPOINT || !SUPABASE_KEY) {
+    toast("Supabase 환경변수를 먼저 설정해 주세요.");
+    return;
+  }
+
+  try {
+    const response = await fetch(GUESTBOOK_ENDPOINT, {
+      method: "POST",
+      headers: getSupabaseHeaders({ Prefer: "return=representation" }),
+      body: JSON.stringify({ name, message })
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    $("#guestbookForm").reset();
+    await loadGuestbook();
+    toast("축하 메시지를 저장했습니다.");
+  } catch (error) {
+    console.error("[Guestbook submit]", error);
+    toast("메시지 저장에 실패했습니다.");
+  }
 });
-renderGuestbook();
+
+loadGuestbook();
 
 // 공유: 모바일 공유 메뉴 우선, 미지원 브라우저는 링크 복사
 $("#shareButton").addEventListener("click", async () => {
