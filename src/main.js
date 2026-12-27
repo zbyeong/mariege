@@ -76,9 +76,9 @@ if (CONFIG.brideAccount) {
 }
 
 // 지도 검색 링크
-const  = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
-$("#kakaoMap").href = `https://map.kakao.com/link/search/${}`;
-$("#naverMap").href = `https://map.naver.com/p/search/${}`;
+const query = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
+$("#kakaoMap").href = `https://map.kakao.com/link/search/${query}`;
+$("#naverMap").href = `https://map.naver.com/p/search/${query}`;
 
 // 인터랙티브 지도 표시 (Leaflet + OpenStreetMap)
 function initWeddingMap() {
@@ -103,7 +103,7 @@ function initWeddingMap() {
 initWeddingMap();
 
 // 사진 갤러리 라이트박스: 사진 클릭, 이전/다음, ESC 및 배경 클릭 닫기
-const galleryTiles = [...document.SelectorAll("[data-gallery-index]")];
+const galleryTiles = [...document.querySelectorAll("[data-gallery-index]")];
 const lightbox = $("#galleryLightbox");
 const lightboxPhoto = $("#lightboxPhoto");
 const lightboxCaption = $("#lightboxCaption");
@@ -165,7 +165,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 // 계좌번호 복사
-document.SelectorAll(".copy-button").forEach((button) => {
+document.querySelectorAll(".copy-button").forEach((button) => {
   button.addEventListener("click", async () => {
     if (!button.dataset.copy) return;
     try {
