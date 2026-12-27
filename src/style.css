@@ -1,0 +1,176 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "Noto Sans KR", sans-serif;
+  color: #51463e;
+  background: #f4eee6;
+  font-synthesis: none;
+}
+body { margin: 0; background: #f4eee6; }
+button, input, textarea { font: inherit; }
+.page-shell { width: min(100%, 520px); margin: 0 auto; background: #fbf8f3; min-height: 100vh; box-shadow: 0 0 40px #5e4b3510; }
+.hero { padding-bottom: 58px; text-align: center; }
+.hero-photo { height: 570px; }
+.photo-placeholder {
+  display: grid; place-items: center; color: #8e7e70;
+  background: linear-gradient(145deg, #e6dcd0, #d8c8b8 48%, #eee6dc);
+  letter-spacing: .18em; font-size: 10px;
+}
+.hero-copy { padding: 43px 24px 0; }
+.eyebrow, .section-kicker { font-size: 10px; letter-spacing: .24em; color: #a18c78; }
+h1, h2, .date-month, .date-day { font-family: "Gowun Batang", serif; font-weight: 400; }
+h1 { font-size: 29px; line-height: 1.7; margin: 26px 0 20px; color: #5d4e42; }
+.couple-names { font-family: "Gowun Batang", serif; font-size: 17px; }
+.couple-names span { color: #b09a86; font-size: 12px; margin: 0 8px; }
+.hero-rule { width: 32px; height: 1px; background: #c7b6a5; margin: 25px auto; }
+.wedding-date, .venue-short { font-size: 12px; letter-spacing: .04em; }
+.venue-short { color: #9a8878; }
+.section { padding: 68px 27px; text-align: center; border-top: 1px solid #eee7df; }
+.section h2 { font-size: 25px; margin: 14px 0 22px; }
+.body-copy { font-family: "Gowun Batang", serif; font-size: 15px; line-height: 2.2; color: #76685d; }
+.parents { margin-top: 35px; padding-top: 23px; border-top: 1px solid #eee7df; font-size: 13px; line-height: 2; }
+.parents p { margin: 4px 0; }
+.parents .parents-and { color: #b09a86; font-size: 11px; margin: 2px 0; }
+.parents b { font-weight: 500; }
+.subcopy { color: #938478; font-size: 12px; line-height: 1.9; }
+
+/* 3칸씩 3줄 웨딩 갤러리 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 28px;
+}
+.gallery-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: filter .2s ease, transform .2s ease;
+}
+.gallery-tile:focus-visible { outline: 2px solid #8d7662; outline-offset: 3px; }
+.gallery-tile:active { filter: brightness(.94); transform: scale(.985); }
+.gallery-hint { margin: 16px 0 0; color: #a39487; font-size: 10px; }
+
+.date-card { background: #f4eee6; padding: 28px 12px; margin: 30px 0; }
+.date-month { font-size: 17px; color: #9c8876; }
+.date-day { font-size: 48px; margin: 4px 0 12px; }
+.date-day span { display: block; font: 10px "Noto Sans KR", sans-serif; letter-spacing: .2em; }
+.date-time { font-size: 12px; }
+
+/* 일시·장소 문구 기존 12px 대비 3배(36px) 확대 */
+.info-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee7df;
+  font-size: 36px;
+  line-height: 1.3;
+  gap: 8px;
+  word-break: keep-all;
+}
+.info-row span { color: #a08d7b; font-size: 36px; }
+.info-row strong { font-weight: 500; font-size: 36px; }
+
+.venue-name { font-size: 14px; font-weight: 500; }
+.venue-address { font-size: 12px; color: #8d7d70; }
+.map-placeholder {
+  height: 280px;
+  display: grid;
+  place-items: center;
+  background: #eee9e1;
+  color: #9b8c7e;
+  font-size: 11px;
+  margin: 22px 0 14px;
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 1;
+}
+.button-row { display: flex; gap: 8px; }
+.outline-button { flex: 1; padding: 13px; border: 1px solid #d7cabc; color: #756457; text-decoration: none; font-size: 12px; }
+.map-note, .guestbook-notice { font-size: 10px; line-height: 1.7; color: #a39487; }
+.account-card { display: flex; justify-content: space-between; align-items: center; text-align: left; background: #f6f1eb; padding: 17px; margin-top: 10px; }
+.account-card div { display: grid; gap: 5px; }
+.account-card span, .account-card small { color: #968576; font-size: 10px; }
+.account-card strong { font-size: 12px; font-weight: 500; }
+.copy-button { border: 1px solid #d6c7b8; background: transparent; color: #786858; padding: 8px 13px; font-size: 11px; cursor: pointer; }
+.copy-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.guestbook-form { display: grid; gap: 9px; margin-top: 24px; }
+.guestbook-form input, .guestbook-form textarea { width: 100%; border: 1px solid #e6ddd3; background: #fffdfa; padding: 13px; color: #51463e; font-size: 12px; outline-color: #bba58f; }
+.guestbook-form textarea { min-height: 100px; resize: vertical; }
+.primary-button { border: 0; background: #786758; color: white; padding: 14px 18px; font-size: 12px; letter-spacing: .04em; cursor: pointer; }
+.guestbook-list { text-align: left; margin-top: 20px; }
+.guest-entry { border-bottom: 1px solid #eee7df; padding: 15px 4px; }
+.guest-entry strong { font-size: 12px; }
+.guest-entry p { font-size: 12px; line-height: 1.8; white-space: normal; }
+.guest-entry small { color: #a39487; font-size: 10px; }
+.closing { padding: 65px 27px 55px; text-align: center; background: #f4eee6; }
+.closing p { font-family: "Gowun Batang", serif; line-height: 2; color: #857568; font-size: 14px; }
+.closing h2 { font-size: 21px; }
+.closing-names { margin: 24px 0; }
+.closing-photo { height: 300px; }
+footer { padding: 24px 27px 32px; display: grid; gap: 12px; text-align: center; }
+.music-button { border: 0; background: transparent; color: #887767; padding: 10px; font-size: 11px; cursor: pointer; }
+footer > p { color: #b2a293; font-size: 9px; letter-spacing: .2em; margin-top: 12px; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #55483e; color: white; padding: 11px 17px; border-radius: 30px; font-size: 11px; transition: .2s; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 700px) {
+  body { padding: 28px 0; }
+  .page-shell { border-radius: 8px; overflow: hidden; }
+  .hero-photo { height: 650px; }
+}
+
+/* 전체 화면 라이트박스 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 54px 48px 38px;
+  background: rgba(24, 21, 19, .96);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.lightbox-content { width: min(100%, 720px); display: grid; justify-items: center; gap: 15px; }
+.lightbox-photo {
+  width: 100%;
+  height: min(72vh, 760px);
+  aspect-ratio: auto;
+  background: linear-gradient(145deg, #e6dcd0, #d8c8b8 48%, #eee6dc);
+  color: #76685d;
+  font-size: 11px;
+}
+.lightbox-caption { color: #f4eee6; font-size: 11px; letter-spacing: .12em; margin: 0; }
+.lightbox-close, .lightbox-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.08);
+  color: white;
+  cursor: pointer;
+}
+.lightbox-close { top: 17px; right: 17px; width: 42px; height: 42px; border-radius: 50%; font-size: 28px; font-weight: 300; }
+.lightbox-nav { top: 50%; width: 38px; height: 52px; border-radius: 3px; font-size: 32px; line-height: 1; transform: translateY(-50%); }
+.lightbox-prev { left: 10px; }
+.lightbox-next { right: 10px; }
+body.lightbox-active { overflow: hidden; }
+@media (max-width: 380px) {
+  .lightbox { padding-left: 38px; padding-right: 38px; }
+  .lightbox-nav { width: 30px; height: 44px; }
+}

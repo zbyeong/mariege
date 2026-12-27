@@ -1,0 +1,277 @@
+import "./style.css";
+
+// 먼저 이 파일의 내용을 실제 예식 정보로 바꿔주세요.
+const CONFIG = {
+  groom: "박영집",
+  bride: "김유진",
+  groomFather: "박장진",
+  groomMother: "황의숙",
+  brideFather: "김철빈",
+  brideMother: "강지현",
+  dateText: "2027년 7월 10일 토요일",
+  timeText: "오후 3시",
+  venue: "호PJ 웨딩홀 헤스티아홀",
+  address: "서울특별시 중구 인현동2가 마른내로 71",
+  mapLat: 37.5653,
+  mapLng: 126.9936,
+  groomAccount: "국민은행 079802-04-247722",
+  brideAccount: "", // 추후 입력
+  // public/music.mp3 파일을 넣으면 재생할 수 있습니다.
+  musicUrl: "/music.mp3"
+};
+
+const $ = (selector) => document.querySelector(selector);
+const toast = (message) => {
+  const el = $("#toast");
+  el.textContent = message;
+  el.classList.add("show");
+  window.setTimeout(() => el.classList.remove("show"), 2200);
+};
+
+// 청첩장 정보는 CONFIG 한 곳에서 관리합니다.
+document.title = `${CONFIG.groom} ♥ ${CONFIG.bride} 결혼합니다`;
+document.querySelector(".couple-names").innerHTML =
+  `${CONFIG.groom} <span>그리고</span> ${CONFIG.bride}`;
+document.querySelector(".wedding-date").textContent =
+  `${CONFIG.dateText} ${CONFIG.timeText}`;
+document.querySelector(".venue-short").textContent = `${CONFIG.venue}`;
+document.querySelector(".parents").innerHTML =
+  `<p>${CONFIG.groomFather}·${CONFIG.groomMother}의 아들, <b>${CONFIG.groom}</b></p>
+   <p class="parents-and">그리고</p>
+   <p>${CONFIG.brideFather}·${CONFIG.brideMother}의 딸, <b>${CONFIG.bride}</b></p>`;
+document.querySelector(".date-month").textContent = "2027. 07";
+document.querySelector(".date-day").innerHTML = '10 <span>SATURDAY</span>';
+document.querySelector(".date-time").textContent = CONFIG.timeText;
+document.querySelectorAll(".info-row")[0].querySelector("strong").textContent =
+  `${CONFIG.dateText} ${CONFIG.timeText}`;
+document.querySelectorAll(".info-row")[1].querySelector("strong").textContent = CONFIG.venue;
+document.querySelector(".venue-name").textContent = CONFIG.venue;
+document.querySelector(".venue-address").textContent = CONFIG.address;
+document.querySelector(".closing-names").textContent = `${CONFIG.groom} · ${CONFIG.bride}`;
+
+// 계좌번호 연동
+$("#groomAccountText").textContent = CONFIG.groomAccount;
+$("#groomOwnerText").textContent = `예금주 ${CONFIG.groom}`;
+$("#groomCopyBtn").dataset.copy = CONFIG.groomAccount;
+
+if (CONFIG.brideAccount) {
+  $("#brideAccountText").textContent = CONFIG.brideAccount;
+  $("#brideOwnerText").textContent = `예금주 ${CONFIG.bride}`;
+  $("#brideCopyBtn").dataset.copy = CONFIG.brideAccount;
+  $("#brideCopyBtn").disabled = false;
+} else {
+  $("#brideAccountText").textContent = "추후 안내 예정";
+  $("#brideOwnerText").textContent = "계좌번호 준비 중입니다";
+  $("#brideCopyBtn").dataset.copy = "";
+  $("#brideCopyBtn").disabled = true;
+}
+
+// 지도 검색 링크
+const query = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
+$("#kakaoMap").href = `https://map.kakao.com/link/search/${query}`;
+$("#naverMap").href = `https://map.naver.com/p/search/${query}`;
+
+// 인터랙티브 지도 표시 (Leaflet + OpenStreetMap)
+function initWeddingMap() {
+  const mapEl = $("#weddingMap");
+  if (!mapEl) return;
+  if (typeof window.L === "undefined") {
+    mapEl.textContent = "지도를 불러오는 중 문제가 발생했습니다. 아래 지도 버튼을 이용해 주세요.";
+    return;
+  }
+  const map = window.L.map(mapEl, { scrollWheelZoom: false }).setView(
+    [CONFIG.mapLat, CONFIG.mapLng],
+    16
+  );
+  window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
+  window.L.marker([CONFIG.mapLat, CONFIG.mapLng])
+    .addTo(map)
+    .bindPopup(`<strong>${CONFIG.venue}</strong><br>${CONFIG.address}`)
+    .openPopup();
+}
+initWeddingMap();
+
+// 사진 갤러리 라이트박스: 사진 클릭, 이전/다음, ESC 및 배경 클릭 닫기
+const galleryTiles = [...document.querySelectorAll("[data-gallery-index]")];
+const lightbox = $("#galleryLightbox");
+const lightboxPhoto = $("#lightboxPhoto");
+const lightboxCaption = $("#lightboxCaption");
+let activeGalleryIndex = 0;
+let lastFocusedGalleryTile = null;
+
+// 나중에 실제 사진을 넣을 때 public/images/wedding-01.jpg 등의 경로를 지정하세요.
+const galleryPhotos = [
+  { src: "", alt: "웨딩 사진 1" },
+  { src: "", alt: "웨딩 사진 2" },
+  { src: "", alt: "웨딩 사진 3" },
+  { src: "", alt: "웨딩 사진 4" },
+  { src: "", alt: "웨딩 사진 5" },
+  { src: "", alt: "웨딩 사진 6" },
+  { src: "", alt: "웨딩 사진 7" },
+  { src: "", alt: "웨딩 사진 8" },
+  { src: "", alt: "웨딩 사진 9" }
+];
+
+function showGalleryPhoto(index) {
+  activeGalleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+  const photo = galleryPhotos[activeGalleryIndex];
+  lightboxPhoto.style.backgroundImage = photo.src ? `url("${photo.src}")` : "";
+  lightboxPhoto.style.backgroundSize = "contain";
+  lightboxPhoto.style.backgroundPosition = "center";
+  lightboxPhoto.style.backgroundRepeat = "no-repeat";
+  lightboxPhoto.innerHTML = photo.src ? "" : `<span>PHOTO ${String(activeGalleryIndex + 1).padStart(2, "0")}</span>`;
+  lightboxCaption.textContent = `${activeGalleryIndex + 1} / ${galleryPhotos.length}`;
+  galleryTiles.forEach((tile, i) => tile.setAttribute("aria-pressed", String(i === activeGalleryIndex)));
+}
+function openGallery(index, trigger) {
+  lastFocusedGalleryTile = trigger;
+  showGalleryPhoto(index);
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lightbox-active");
+  $(".lightbox-close").focus();
+}
+function closeGallery() {
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lightbox-active");
+  if (lastFocusedGalleryTile) lastFocusedGalleryTile.focus();
+}
+galleryTiles.forEach((tile) => {
+  tile.addEventListener("click", () => openGallery(Number(tile.dataset.galleryIndex), tile));
+});
+$(".lightbox-close").addEventListener("click", closeGallery);
+$(".lightbox-prev").addEventListener("click", () => showGalleryPhoto(activeGalleryIndex - 1));
+$(".lightbox-next").addEventListener("click", () => showGalleryPhoto(activeGalleryIndex + 1));
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeGallery();
+});
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("is-open")) return;
+  if (event.key === "Escape") closeGallery();
+  if (event.key === "ArrowLeft") showGalleryPhoto(activeGalleryIndex - 1);
+  if (event.key === "ArrowRight") showGalleryPhoto(activeGalleryIndex + 1);
+});
+
+// 계좌번호 복사
+document.querySelectorAll(".copy-button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    if (!button.dataset.copy) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      toast("계좌번호를 복사했습니다.");
+    } catch {
+      toast("복사할 수 없습니다. 계좌번호를 직접 복사해 주세요.");
+    }
+  });
+});
+
+// 데모 방명록: localStorage 저장. 실제 서비스는 Supabase 연결 필요.
+const STORAGE_KEY = "wedding-invitation-guestbook";
+function renderGuestbook() {
+  const entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  $("#guestbookList").innerHTML = entries.map((entry) => `
+    <article class="guest-entry">
+      <strong>${escapeHtml(entry.name)}</strong>
+      <p>${escapeHtml(entry.message).replaceAll("\n", "<br>")}</p>
+      <small>${new Date(entry.createdAt).toLocaleDateString("ko-KR")}</small>
+    </article>
+  `).join("");
+}
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[char]);
+}
+$("#guestbookForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = $("#guestName").value.trim();
+  const message = $("#guestMessage").value.trim();
+  if (!name || !message) return;
+  const entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  entries.unshift({ name, message, createdAt: new Date().toISOString() });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 50)));
+  $("#guestbookForm").reset();
+  renderGuestbook();
+  toast("축하 메시지를 저장했습니다.");
+});
+renderGuestbook();
+
+// 공유: 모바일 공유 메뉴 우선, 미지원 브라우저는 링크 복사
+$("#shareButton").addEventListener("click", async () => {
+  const shareData = {
+    title: `${CONFIG.groom} ♥ ${CONFIG.bride} 결혼합니다`,
+    text: `${CONFIG.dateText} ${CONFIG.timeText} · ${CONFIG.venue}`,
+    url: location.href
+  };
+  try {
+    if (navigator.share) await navigator.share(shareData);
+    else {
+      await navigator.clipboard.writeText(location.href);
+      toast("청첩장 링크를 복사했습니다.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") toast("공유를 완료하지 못했습니다.");
+  }
+});
+
+// 배경음악은 사용자 조작 후 재생. 브라우저 자동재생 제한을 준수합니다.
+const audio = $("#backgroundMusic");
+const musicButton = $("#musicButton");
+let userPausedMusic = false;
+
+function syncMusicButton(isPlaying) {
+  musicButton.textContent = isPlaying ? "♫ 배경음악 끄기" : "♫ 배경음악 켜기";
+  musicButton.setAttribute("aria-pressed", String(isPlaying));
+}
+
+async function startMusic() {
+  if (!CONFIG.musicUrl) return false;
+  if (!audio.src) audio.src = CONFIG.musicUrl;
+  try {
+    await audio.play();
+    syncMusicButton(true);
+    return true;
+  } catch {
+    syncMusicButton(false);
+    return false;
+  }
+}
+
+if (CONFIG.musicUrl) {
+  audio.src = CONFIG.musicUrl;
+  audio.preload = "auto";
+}
+
+// 1) 페이지 로드 직후 자동재생 시도 (허용되는 일부 환경용)
+window.addEventListener("DOMContentLoaded", () => {
+  if (CONFIG.musicUrl) startMusic();
+});
+
+// 2) 차단된 경우: 화면을 처음 한 번 터치/클릭할 때 자동 시작
+function unlockOnce() {
+  if (userPausedMusic || !CONFIG.musicUrl || !audio.paused) return;
+  startMusic();
+}
+document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
+document.addEventListener("keydown", unlockOnce, { once: true });
+
+// 3) 버튼 토글 (사용자가 직접 끄면 자동 재시작 안 함)
+musicButton.addEventListener("click", async (event) => {
+  event.stopPropagation();
+  if (!CONFIG.musicUrl) {
+    toast("public 폴더에 음악 파일을 넣고 CONFIG.musicUrl을 설정해 주세요.");
+    return;
+  }
+  if (audio.paused) {
+    userPausedMusic = false;
+    const ok = await startMusic();
+    if (!ok) toast("음악을 재생할 수 없습니다.");
+  } else {
+    userPausedMusic = true;
+    audio.pause();
+    syncMusicButton(false);
+  }
+});

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f2eb" />
+    <meta name="description" content="두 사람의 새로운 시작에 초대합니다." />
+    <title>우리, 결혼합니다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <button id="musicButton" class="music-button music-button--floating" type="button" aria-pressed="false">♫ 배경음악 켜기</button>
+      <header class="hero">
+        <div class="hero-photo photo-placeholder" role="img" aria-label="웨딩 사진 자리">
+          <span>YOUR WEDDING PHOTO</span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">WE ARE GETTING MARRIED</p>
+          <h1>서로의 계절이 되어<br>함께 걷겠습니다</h1>
+          <p class="couple-names">박영집 <span>그리고</span> 김유진</p>
+          <div class="hero-rule"></div>
+          <p class="wedding-date">2027년 7월 10일 토요일 오후 3시</p>
+          <p class="venue-short">호PJ 웨딩홀 · 헤스티아홀</p>
+        </div>
+      </header>
+
+      <main>
+        <section class="section intro">
+          <p class="section-kicker">INVITATION</p>
+          <h2>소중한 분들을 초대합니다</h2>
+          <p class="body-copy">서로 다른 길을 걸어온 두 사람이<br>이제 같은 길을 함께 걸어가려 합니다.<br>따뜻한 축복으로 저희의 시작을 함께해 주세요.</p>
+          <div class="parents">
+            <p>박장진·황의숙의 아들, <b>박영집</b></p>
+            <p class="parents-and">그리고</p>
+            <p>김철빈·강지현의 딸, <b>김유진</b></p>
+          </div>
+        </section>
+
+        <section class="section gallery-section">
+          <p class="section-kicker">OUR MOMENTS</p>
+          <h2>우리의 순간</h2>
+          <p class="subcopy">함께한 시간의 조각들을 담았습니다.</p>
+          <div class="gallery-grid" aria-label="웨딩 사진 갤러리">
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="0" aria-label="웨딩 사진 1 크게 보기"><span>PHOTO 01</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="1" aria-label="웨딩 사진 2 크게 보기"><span>PHOTO 02</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="2" aria-label="웨딩 사진 3 크게 보기"><span>PHOTO 03</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="3" aria-label="웨딩 사진 4 크게 보기"><span>PHOTO 04</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="4" aria-label="웨딩 사진 5 크게 보기"><span>PHOTO 05</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="5" aria-label="웨딩 사진 6 크게 보기"><span>PHOTO 06</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="6" aria-label="웨딩 사진 7 크게 보기"><span>PHOTO 07</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="7" aria-label="웨딩 사진 8 크게 보기"><span>PHOTO 08</span></button>
+            <button class="gallery-tile photo-placeholder" type="button" data-gallery-index="8" aria-label="웨딩 사진 9 크게 보기"><span>PHOTO 09</span></button>
+          </div>
+          <p class="gallery-hint">사진을 누르면 크게 볼 수 있습니다.</p>
+
+          <div id="galleryLightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+            <button class="lightbox-close" type="button" aria-label="닫기">×</button>
+            <button class="lightbox-nav lightbox-prev" type="button" aria-label="이전 사진">‹</button>
+            <div class="lightbox-content">
+              <div id="lightboxPhoto" class="lightbox-photo photo-placeholder"><span>PHOTO 01</span></div>
+              <p id="lightboxCaption" class="lightbox-caption">1 / 9</p>
+            </div>
+            <button class="lightbox-nav lightbox-next" type="button" aria-label="다음 사진">›</button>
+          </div>
+        </section>
+
+        <section class="section calendar-section">
+          <p class="section-kicker">THE WEDDING DAY</p>
+          <div class="date-card">
+            <p class="date-month">2027. 07</p>
+            <p class="date-day">10 <span>SATURDAY</span></p>
+            <p class="date-time">오후 3시</p>
+          </div>
+          <div class="info-row"><span>일시</span><strong>2027년 7월 10일 토요일 오후 3시</strong></div>
+          <div class="info-row"><span>장소</span><strong>호PJ 웨딩홀 · 헤스티아홀</strong></div>
+        </section>
+
+        <section class="section map-section">
+          <p class="section-kicker">LOCATION</p>
+          <h2>오시는 길</h2>
+          <p class="venue-name">호PJ 웨딩홀 · 헤스티아홀</p>
+          <p class="venue-address">서울특별시 중구 인현동2가 마른내로 71</p>
+          <div id="weddingMap" class="map-placeholder" role="region" aria-label="예식장 위치 지도"></div>
+          <div class="button-row">
+            <a id="kakaoMap" class="outline-button" target="_blank" rel="noreferrer">카카오맵</a>
+            <a id="naverMap" class="outline-button" target="_blank" rel="noreferrer">네이버 지도</a>
+          </div>
+          <p class="map-note">예식장 주소를 입력하면 지도 검색 링크가 자동으로 연결됩니다.</p>
+        </section>
+
+        <section class="section account-section">
+          <p class="section-kicker">GIFT</p>
+          <h2>마음 전하실 곳</h2>
+          <p class="subcopy">축하의 마음을 전해주실 분들을 위해<br>계좌번호를 안내드립니다.</p>
+          <div class="account-card">
+            <div><span>신랑측</span><strong id="groomAccountText">국민은행 079802-04-247722</strong><small id="groomOwnerText">예금주 박영집</small></div>
+            <button id="groomCopyBtn" class="copy-button" type="button" data-copy="국민은행 079802-04-247722">복사</button>
+          </div>
+          <div class="account-card">
+            <div><span>신부측</span><strong id="brideAccountText">추후 안내 예정</strong><small id="brideOwnerText">계좌번호 준비 중입니다</small></div>
+            <button id="brideCopyBtn" class="copy-button" type="button" disabled>복사</button>
+          </div>
+        </section>
+
+        <section class="section guestbook-section">
+          <p class="section-kicker">GUESTBOOK</p>
+          <h2>축하 메시지</h2>
+          <p class="subcopy">따뜻한 축하의 한마디를 남겨주세요.</p>
+          <form id="guestbookForm" class="guestbook-form">
+            <input id="guestName" maxlength="20" placeholder="이름" required />
+            <textarea id="guestMessage" maxlength="300" placeholder="축하 메시지를 입력해 주세요." required></textarea>
+            <button class="primary-button" type="submit">메시지 남기기</button>
+          </form>
+          <p class="guestbook-notice">현재 미리보기는 이 브라우저에만 저장됩니다. 실제 하객 간 공유를 위해 배포 전 Supabase 연결이 필요합니다.</p>
+          <div id="guestbookList" class="guestbook-list"></div>
+        </section>
+
+        <section class="closing">
+          <p>함께해 주시는 발걸음에<br>감사한 마음을 담아</p>
+          <h2>새로운 시작을 함께해 주세요</h2>
+          <p class="closing-names">박영집 · 김유진</p>
+          <div class="closing-photo photo-placeholder"><span>YOUR PHOTO</span></div>
+        </section>
+      </main>
+
+      <footer>
+        <button id="shareButton" class="primary-button" type="button">청첩장 공유하기</button>
+        <p>WITH LOVE · 2027</p>
+      </footer>
+    </div>
+    <audio id="backgroundMusic" loop></audio>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+```[cite: 2, 7, 8]
+
+### 2. `src/style.css` (상단 중앙 고정 반영)
+
+기존 `.music-button` 관련 규칙을 아래로 교체해 주세요[cite: 8].
+
+```css
+.music-button {
+  border: 0;
+  background: transparent;
+  color: #887767;
+  padding: 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.music-button--floating {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 103, 88, 0.25);
+  background: rgba(251, 248, 243, 0.9);
+  backdrop-filter: blur(8px);
+  color: #5d4e42;
+  box-shadow: 0 4px 14px rgba(81, 70, 62, 0.12);
+  white-space: nowrap;
+}
