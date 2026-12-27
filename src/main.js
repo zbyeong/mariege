@@ -14,7 +14,8 @@ const CONFIG = {
   address: "서울특별시 중구 인현동2가 마른내로 71",
   mapLat: 37.5653,
   mapLng: 126.9936,
-  kakaoAppKey: "", // 카카오맵 JS SDK를 쓰려면 앱키 입력
+  // Vercel 환경변수 VITE_KAKAO_APP_KEY가 있으면 우선 사용하고, 없으면 아래 문자열을 사용합니다.
+  kakaoAppKey: import.meta.env?.VITE_KAKAO_APP_KEY || "",
   groomAccount: "국민은행 079802-04-247722",
   brideAccount: "", // 추후 입력
   // public/music.mp3 파일을 넣으면 재생할 수 있습니다.
@@ -28,6 +29,11 @@ const toast = (message) => {
   el.classList.add("show");
   window.setTimeout(() => el.classList.remove("show"), 2200);
 };
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[char]);
+}
 
 // 청첩장 정보는 CONFIG 한 곳에서 관리합니다.
 document.title = `${CONFIG.groom} ♥ ${CONFIG.bride} 결혼합니다`;
@@ -79,28 +85,89 @@ $("#kakaoMapTitle").textContent = CONFIG.venue;
 $("#kakaoMapAddress").textContent = CONFIG.address;
 $("#naverMap").href = `https://map.naver.com/p/search/${query}`;
 
-// 카카오맵 SDK 키가 있으면 실제 지도로 렌더링
-function initKakaoMap() {
-  const mapEl = $("#weddingMap");
-  if (!mapEl || !CONFIG.kakaoAppKey) return;
+// 카카오맵 SDK로 지도·마커·인포윈도우 즉시 렌더링
+let kakaoSdkPromise = null;
 
-  const script = document.createElement("script");
-  script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(CONFIG.kakaoAppKey)}&autoload=false`;
-  script.onload = () => {
-    if (!window.kakao?.maps) return;
-    window.kakao.maps.load(() => {
-      mapEl.classList.remove("kakaomap-box");
-      mapEl.innerHTML = "";
-      const coords = new window.kakao.maps.LatLng(CONFIG.mapLat, CONFIG.mapLng);
-      const map = new window.kakao.maps.Map(mapEl, { center: coords, level: 3 });
-      const marker = new window.kakao.maps.Marker({ map, position: coords });
-      const infowindow = new window.kakao.maps.InfoWindow({
-        content: `<div style="padding:6px 10px;font-size:12px;">${CONFIG.venue}</div>`
-      });
+function loadKakaoMapsSdk(appKey) {
+  if (window.kakao?.maps) {
+    return Promise.resolve(window.kakao.maps);
+  }
+  if (kakaoSdkPromise) {
+    return kakaoSdkPromise;
+  }
+
+  kakaoSdkPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-kakao-maps-sdk="true"]');
+    const onReady = () => {
+      if (!window.kakao?.maps) {
+        reject(new Error("Kakao Maps SDK loaded without kakao.maps"));
+        return;
+      }
+      window.kakao.maps.load(() => resolve(window.kakao.maps));
+    };
+
+    if (existing) {
+      existing.addEventListener("load", onReady, { once: true });
+      existing.addEventListener("error", () => reject(new Error("Kakao Maps SDK load error")), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(appKey)}&autoload=false`;
+    script.async = true;
+    script.dataset.kakaoMapsSdk = "true";
+    script.onload = onReady;
+    script.onerror = () => reject(new Error("Kakao Maps SDK load error"));
+    document.head.appendChild(script);
+  });
+
+  return kakaoSdkPromise;
+}
+
+async function initKakaoMap() {
+  const mapEl = $("#weddingMap");
+  const appKey = (CONFIG.kakaoAppKey || "").trim();
+  if (!mapEl || !appKey) return;
+
+  try {
+    const maps = await loadKakaoMapsSdk(appKey);
+    const coords = new maps.LatLng(CONFIG.mapLat, CONFIG.mapLng);
+
+    mapEl.classList.remove("kakaomap-box");
+    mapEl.innerHTML = "";
+
+    const map = new maps.Map(mapEl, {
+      center: coords,
+      level: 3
+    });
+
+    const marker = new maps.Marker({
+      map,
+      position: coords
+    });
+
+    const infowindow = new maps.InfoWindow({
+      content: `
+        <div style="padding:8px 12px;min-width:170px;text-align:left;line-height:1.45;color:#3d332b;">
+          <strong style="display:block;font-size:12px;font-weight:600;">${escapeHtml(CONFIG.venue)}</strong>
+          <span style="display:block;margin-top:2px;font-size:11px;color:#7a6b5e;">${escapeHtml(CONFIG.address)}</span>
+        </div>
+      `
+    });
+
+    infowindow.open(map, marker);
+
+    maps.event.addListener(marker, "click", () => {
       infowindow.open(map, marker);
     });
-  };
-  document.head.appendChild(script);
+
+    window.addEventListener("resize", () => {
+      map.relayout();
+      map.setCenter(coords);
+    });
+  } catch (error) {
+    console.error("[KakaoMap]", error);
+  }
 }
 initKakaoMap();
 
@@ -190,11 +257,6 @@ function renderGuestbook() {
       <small>${new Date(entry.createdAt).toLocaleDateString("ko-KR")}</small>
     </article>
   `).join("");
-}
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-  })[char]);
 }
 $("#guestbookForm").addEventListener("submit", (event) => {
   event.preventDefault();
