@@ -77,13 +77,15 @@ if (CONFIG.brideAccount) {
 }
 
 // 카카오맵 / 네이버 지도 링크
-const query = encodeURIComponent(`${CONFIG.venue.replace(" · ", " ")} ${CONFIG.address}`);
-const kakaoSearchUrl = `https://map.kakao.com/link/search/${query}`;
+const kakaoQuery = encodeURIComponent("PJ호텔예식장");
+const naverQuery = encodeURIComponent("PJ호텔 웨딩홀");
+
+const kakaoSearchUrl = `https://map.kakao.com/link/search/${kakaoQuery}`;
 $("#kakaoMap").href = kakaoSearchUrl;
 $("#kakaoMapEmbedLink").href = kakaoSearchUrl;
 $("#kakaoMapTitle").textContent = CONFIG.venue;
 $("#kakaoMapAddress").textContent = CONFIG.address;
-$("#naverMap").href = `https://map.naver.com/p/search/${query}`;
+$("#naverMap").href = `https://map.naver.com/p/search/${naverQuery}`;
 
 // 카카오맵 SDK로 지도·마커·인포윈도우 즉시 렌더링
 let kakaoSdkPromise = null;
