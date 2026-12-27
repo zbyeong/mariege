@@ -143,34 +143,3 @@
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
-```[cite: 2, 7, 8]
-
-### 2. `src/style.css` (상단 중앙 고정 반영)
-
-기존 `.music-button` 관련 규칙을 아래로 교체해 주세요[cite: 8].
-
-```css
-.music-button {
-  border: 0;
-  background: transparent;
-  color: #887767;
-  padding: 10px;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.music-button--floating {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 900;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(120, 103, 88, 0.25);
-  background: rgba(251, 248, 243, 0.9);
-  backdrop-filter: blur(8px);
-  color: #5d4e42;
-  box-shadow: 0 4px 14px rgba(81, 70, 62, 0.12);
-  white-space: nowrap;
-}
