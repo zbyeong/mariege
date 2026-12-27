@@ -9,29 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      crossorigin=""
-    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div class="page-shell">
       <button id="musicButton" class="music-button music-button--floating" type="button" aria-pressed="false">♫ 배경음악 켜기</button>
-      <header class="hero">
-        <div class="hero-photo photo-placeholder" role="img" aria-label="웨딩 사진 자리">
-          <span>YOUR WEDDING PHOTO</span>
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow">WE ARE GETTING MARRIED</p>
-          <h1>서로의 계절이 되어<br>함께 걷겠습니다</h1>
-          <p class="couple-names">박영집 <span>그리고</span> 김유진</p>
-          <div class="hero-rule"></div>
-          <p class="wedding-date">2027년 7월 10일 토요일 오후 3시</p>
-          <p class="venue-short">호PJ 웨딩홀 · 헤스티아홀</p>
-        </div>
-      </header>
 
       <main>
         <section class="section intro">
@@ -48,6 +30,11 @@
               <span class="parent-line">김철빈·강지현의 딸,</span>
               <b class="person-first-name">유진</b>
             </div>
+          </div>
+
+          <div class="intro-schedule" aria-label="예식 일시 및 장소">
+            <div class="info-row"><span>일시</span><strong>2027년 7월 10일 토요일 오후 3시</strong></div>
+            <div class="info-row"><span>장소</span><strong>호PJ 웨딩홀 · 헤스티아홀</strong></div>
           </div>
         </section>
 
@@ -79,28 +66,24 @@
           </div>
         </section>
 
-        <section class="section calendar-section">
-          <p class="section-kicker">THE WEDDING DAY</p>
-          <div class="date-card">
-            <p class="date-month">2027. 07</p>
-            <p class="date-day">10 <span>SATURDAY</span></p>
-            <p class="date-time">오후 3시</p>
-          </div>
-          <div class="info-row"><span>일시</span><strong>2027년 7월 10일 토요일 오후 3시</strong></div>
-          <div class="info-row"><span>장소</span><strong>호PJ 웨딩홀 · 헤스티아홀</strong></div>
-        </section>
-
         <section class="section map-section">
           <p class="section-kicker">LOCATION</p>
           <h2>오시는 길</h2>
           <p class="venue-name">호PJ 웨딩홀 · 헤스티아홀</p>
           <p class="venue-address">서울특별시 중구 인현동2가 마른내로 71</p>
-          <div id="weddingMap" class="map-placeholder" role="region" aria-label="예식장 위치 지도"></div>
+          <div id="weddingMap" class="map-placeholder kakaomap-box" role="region" aria-label="카카오맵 위치 안내">
+            <div class="kakaomap-inner">
+              <span class="kakaomap-badge">KAKAO MAP</span>
+              <strong id="kakaoMapTitle">호PJ 웨딩홀 헤스티아홀</strong>
+              <p id="kakaoMapAddress">서울특별시 중구 인현동2가 마른내로 71</p>
+              <a id="kakaoMapEmbedLink" class="outline-button kakaomap-cta" target="_blank" rel="noreferrer">카카오맵에서 지도 보기</a>
+            </div>
+          </div>
           <div class="button-row">
             <a id="kakaoMap" class="outline-button" target="_blank" rel="noreferrer">카카오맵</a>
             <a id="naverMap" class="outline-button" target="_blank" rel="noreferrer">네이버 지도</a>
           </div>
-          <p class="map-note">예식장 주소를 입력하면 지도 검색 링크가 자동으로 연결됩니다.</p>
+          <p class="map-note">카카오맵 기준으로 위치가 연결됩니다.</p>
         </section>
 
         <section class="section account-section">
@@ -145,7 +128,6 @@
     </div>
     <audio id="backgroundMusic" loop></audio>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
