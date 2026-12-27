@@ -217,22 +217,33 @@ $("#shareButton").addEventListener("click", async () => {
   }
 });
 
-// 배경음악은 사용자 조작 후 재생. 브라우저 자동재생 제한을 준수합니다.
+// 배경음악: 자동재생 시도 + 브라우저 차단 시 첫 터치/입력 시 재생
 const audio = $("#backgroundMusic");
 const musicButton = $("#musicButton");
 let userPausedMusic = false;
 
 function syncMusicButton(isPlaying) {
+  if (!musicButton) return;
   musicButton.textContent = isPlaying ? "♫ 배경음악 끄기" : "♫ 배경음악 켜기";
   musicButton.setAttribute("aria-pressed", String(isPlaying));
 }
 
+function detachUnlockListeners() {
+  document.removeEventListener("pointerdown", unlockMusic, true);
+  document.removeEventListener("touchstart", unlockMusic, true);
+  document.removeEventListener("keydown", unlockMusic, true);
+}
+
 async function startMusic() {
   if (!CONFIG.musicUrl) return false;
-  if (!audio.src) audio.src = CONFIG.musicUrl;
+  if (audio.getAttribute("src") !== CONFIG.musicUrl) {
+    audio.src = CONFIG.musicUrl;
+  }
+  audio.preload = "auto";
   try {
     await audio.play();
     syncMusicButton(true);
+    detachUnlockListeners();
     return true;
   } catch {
     syncMusicButton(false);
@@ -240,26 +251,32 @@ async function startMusic() {
   }
 }
 
+async function unlockMusic() {
+  if (userPausedMusic || !CONFIG.musicUrl) return;
+  if (!audio.paused) {
+    detachUnlockListeners();
+    return;
+  }
+  await startMusic();
+}
+
 if (CONFIG.musicUrl) {
   audio.src = CONFIG.musicUrl;
   audio.preload = "auto";
+
+  window.addEventListener("DOMContentLoaded", () => {
+    startMusic();
+  });
+  window.addEventListener("pageshow", () => {
+    if (!userPausedMusic && audio.paused) startMusic();
+  });
+
+  document.addEventListener("pointerdown", unlockMusic, { capture: true, passive: true });
+  document.addEventListener("touchstart", unlockMusic, { capture: true, passive: true });
+  document.addEventListener("keydown", unlockMusic, { capture: true });
 }
 
-// 1) 페이지 로드 직후 자동재생 시도 (허용되는 일부 환경용)
-window.addEventListener("DOMContentLoaded", () => {
-  if (CONFIG.musicUrl) startMusic();
-});
-
-// 2) 차단된 경우: 화면을 처음 한 번 터치/클릭할 때 자동 시작
-function unlockOnce() {
-  if (userPausedMusic || !CONFIG.musicUrl || !audio.paused) return;
-  startMusic();
-}
-document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
-document.addEventListener("keydown", unlockOnce, { once: true });
-
-// 3) 버튼 토글 (사용자가 직접 끄면 자동 재시작 안 함)
-musicButton.addEventListener("click", async (event) => {
+musicButton?.addEventListener("click", async (event) => {
   event.stopPropagation();
   if (!CONFIG.musicUrl) {
     toast("public 폴더에 음악 파일을 넣고 CONFIG.musicUrl을 설정해 주세요.");
@@ -273,5 +290,6 @@ musicButton.addEventListener("click", async (event) => {
     userPausedMusic = true;
     audio.pause();
     syncMusicButton(false);
+    detachUnlockListeners();
   }
 });
