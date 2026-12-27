@@ -27,10 +27,50 @@ h1 { font-size: 29px; line-height: 1.7; margin: 26px 0 20px; color: #5d4e42; }
 .section { padding: 68px 27px; text-align: center; border-top: 1px solid #eee7df; }
 .section h2 { font-size: 25px; margin: 14px 0 22px; }
 .body-copy { font-family: "Gowun Batang", serif; font-size: 15px; line-height: 2.2; color: #76685d; }
-.parents { margin-top: 35px; padding-top: 23px; border-top: 1px solid #eee7df; font-size: 13px; line-height: 2; }
-.parents p { margin: 4px 0; }
-.parents .parents-and { color: #b09a86; font-size: 11px; margin: 2px 0; }
-.parents b { font-weight: 500; }
+.parents {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 26px 8px;
+  border-top: 1px solid #d7cabc;
+  border-bottom: 1px solid #d7cabc;
+}
+
+.parent-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.parent-line {
+  font-size: 13px;
+  color: #2f2a26;
+  white-space: nowrap;
+}
+
+.person-first-name {
+  font-size: 28px;
+  font-weight: 500;
+  color: #1f6b18;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+
+.parents-amp {
+  font-size: 22px;
+  font-weight: 300;
+  color: #4a423b;
+  padding: 0 2px;
+}
+
+@media (max-width: 380px) {
+  .parent-line { font-size: 11px; }
+  .person-first-name { font-size: 24px; }
+  .parents-amp { font-size: 18px; }
+}
 .subcopy { color: #938478; font-size: 12px; line-height: 1.9; }
 
 /* 3칸씩 3줄 웨딩 갤러리 */
