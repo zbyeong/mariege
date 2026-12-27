@@ -282,7 +282,6 @@ const GUESTBOOK_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/guestbook` : 
 function getSupabaseHeaders(extra = {}) {
   return {
     apikey: SUPABASE_KEY,
-    Authorization: `Bearer ${SUPABASE_KEY}`,
     "Content-Type": "application/json",
     ...extra
   };
