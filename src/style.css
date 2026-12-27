@@ -8,25 +8,18 @@
 body { margin: 0; background: #f4eee6; }
 button, input, textarea { font: inherit; }
 .page-shell { position: relative; width: min(100%, 520px); margin: 0 auto; background: #fbf8f3; min-height: 100vh; box-shadow: 0 0 40px #5e4b3510; }
-.hero { padding-bottom: 58px; text-align: center; }
-.hero-photo { height: 570px; }
 .photo-placeholder {
   display: grid; place-items: center; color: #8e7e70;
   background: linear-gradient(145deg, #e6dcd0, #d8c8b8 48%, #eee6dc);
   letter-spacing: .18em; font-size: 10px;
 }
-.hero-copy { padding: 43px 24px 0; }
-.eyebrow, .section-kicker { font-size: 10px; letter-spacing: .24em; color: #a18c78; }
-h1, h2, .date-month, .date-day { font-family: "Gowun Batang", serif; font-weight: 400; }
-h1 { font-size: 29px; line-height: 1.7; margin: 26px 0 20px; color: #5d4e42; }
-.couple-names { font-family: "Gowun Batang", serif; font-size: 17px; }
-.couple-names span { color: #b09a86; font-size: 12px; margin: 0 8px; }
-.hero-rule { width: 32px; height: 1px; background: #c7b6a5; margin: 25px auto; }
-.wedding-date, .venue-short { font-size: 12px; letter-spacing: .04em; }
-.venue-short { color: #9a8878; }
+.section-kicker { font-size: 10px; letter-spacing: .24em; color: #a18c78; }
+h2 { font-family: "Gowun Batang", serif; font-weight: 400; }
 .section { padding: 68px 27px; text-align: center; border-top: 1px solid #eee7df; }
+.section:first-child { border-top: 0; padding-top: 84px; }
 .section h2 { font-size: 25px; margin: 14px 0 22px; }
 .body-copy { font-family: "Gowun Batang", serif; font-size: 15px; line-height: 2.2; color: #76685d; }
+
 .parents {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -37,40 +30,40 @@ h1 { font-size: 29px; line-height: 1.7; margin: 26px 0 20px; color: #5d4e42; }
   border-top: 1px solid #d7cabc;
   border-bottom: 1px solid #d7cabc;
 }
-
-.parent-person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.parent-line {
-  font-size: 13px;
-  color: #2f2a26;
-  white-space: nowrap;
-}
-
-.person-first-name {
-  font-size: 28px;
-  font-weight: 500;
-  color: #1f6b18;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
-}
-
-.parents-amp {
-  font-size: 22px;
-  font-weight: 300;
-  color: #4a423b;
-  padding: 0 2px;
-}
-
+.parent-person { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.parent-line { font-size: 13px; color: #2f2a26; white-space: nowrap; }
+.person-first-name { font-size: 28px; font-weight: 500; color: #1f6b18; line-height: 1.15; letter-spacing: 0.04em; }
+.parents-amp { font-size: 22px; font-weight: 300; color: #4a423b; padding: 0 2px; }
 @media (max-width: 380px) {
   .parent-line { font-size: 11px; }
   .person-first-name { font-size: 24px; }
   .parents-amp { font-size: 18px; }
 }
+
+/* 신랑·신부 소개 바로 아래 일시·장소 (기존 36px의 절반 18px, 각 1줄 고정) */
+.intro-schedule {
+  margin-top: 22px;
+  border-top: 1px solid #eee7df;
+}
+.info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 4px;
+  border-bottom: 1px solid #eee7df;
+  font-size: 18px;
+  line-height: 1.35;
+  gap: 10px;
+  white-space: nowrap;
+}
+.info-row span { color: #a08d7b; font-size: 18px; flex-shrink: 0; }
+.info-row strong { font-weight: 500; font-size: 18px; }
+@media (max-width: 440px) {
+  .info-row, .info-row span, .info-row strong { font-size: 14px; gap: 7px; }
+}
+
 .subcopy { color: #938478; font-size: 12px; line-height: 1.9; }
 
 /* 3칸씩 3줄 웨딩 갤러리 */
@@ -96,42 +89,42 @@ h1 { font-size: 29px; line-height: 1.7; margin: 26px 0 20px; color: #5d4e42; }
 .gallery-tile:active { filter: brightness(.94); transform: scale(.985); }
 .gallery-hint { margin: 16px 0 0; color: #a39487; font-size: 10px; }
 
-.date-card { background: #f4eee6; padding: 28px 12px; margin: 30px 0; }
-.date-month { font-size: 17px; color: #9c8876; }
-.date-day { font-size: 48px; margin: 4px 0 12px; }
-.date-day span { display: block; font: 10px "Noto Sans KR", sans-serif; letter-spacing: .2em; }
-.date-time { font-size: 12px; }
-
-/* 일시·장소 문구 기존 12px 대비 3배(36px) 확대 */
-.info-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 20px 0;
-  border-bottom: 1px solid #eee7df;
-  font-size: 36px;
-  line-height: 1.3;
-  gap: 8px;
-  word-break: keep-all;
-}
-.info-row span { color: #a08d7b; font-size: 36px; }
-.info-row strong { font-weight: 500; font-size: 36px; }
-
 .venue-name { font-size: 14px; font-weight: 500; }
 .venue-address { font-size: 12px; color: #8d7d70; }
+
+/* 카카오맵 기준 지도 영역 */
 .map-placeholder {
   height: 280px;
-  display: grid;
-  place-items: center;
-  background: #eee9e1;
-  color: #9b8c7e;
-  font-size: 11px;
   margin: 22px 0 14px;
   border-radius: 6px;
   overflow: hidden;
-  z-index: 1;
+  border: 1px solid #dfd4c7;
+  background: linear-gradient(160deg, #f3ead8, #e8dcc4 55%, #f5efe3);
 }
+.kakaomap-box {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.kakaomap-inner {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #4a3f35;
+}
+.kakaomap-badge {
+  background: #fee500;
+  color: #191600;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.kakaomap-inner strong { font-size: 16px; font-weight: 500; }
+.kakaomap-inner p { margin: 0; font-size: 12px; color: #6e5f52; }
+.kakaomap-cta { margin-top: 6px; background: #fffdfa; }
+
 .button-row { display: flex; gap: 8px; }
 .outline-button { flex: 1; padding: 13px; border: 1px solid #d7cabc; color: #756457; text-decoration: none; font-size: 12px; }
 .map-note, .guestbook-notice { font-size: 10px; line-height: 1.7; color: #a39487; }
@@ -181,7 +174,6 @@ footer > p { color: #b2a293; font-size: 9px; letter-spacing: .2em; margin-top: 1
 @media (min-width: 700px) {
   body { padding: 28px 0; }
   .page-shell { border-radius: 8px; overflow: hidden; }
-  .hero-photo { height: 650px; }
 }
 
 /* 전체 화면 라이트박스 */
