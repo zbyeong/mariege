@@ -224,3 +224,6 @@ body.lightbox-active { overflow: hidden; }
   .lightbox { padding-left: 38px; padding-right: 38px; }
   .lightbox-nav { width: 30px; height: 44px; }
 }
+.intro-schedule .info-row:last-child {
+  border-bottom: 0;
+}
