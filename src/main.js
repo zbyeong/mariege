@@ -10,10 +10,11 @@ const CONFIG = {
   brideMother: "강지현",
   dateText: "2027년 7월 10일 토요일",
   timeText: "오후 3시",
-  venue: "호텔PJ 헤스티아홀(4층)",
+  venue: "호PJ 웨딩홀 · 헤스티아홀",
   address: "서울특별시 중구 인현동2가 마른내로 71",
   mapLat: 37.5653,
   mapLng: 126.9936,
+  kakaoAppKey: "", // 카카오맵 JS SDK를 쓰려면 앱키 입력
   groomAccount: "국민은행 079802-04-247722",
   brideAccount: "", // 추후 입력
   // public/music.mp3 파일을 넣으면 재생할 수 있습니다.
@@ -30,11 +31,6 @@ const toast = (message) => {
 
 // 청첩장 정보는 CONFIG 한 곳에서 관리합니다.
 document.title = `${CONFIG.groom} ♥ ${CONFIG.bride} 결혼합니다`;
-document.querySelector(".couple-names").innerHTML =
-  `${CONFIG.groom} <span>그리고</span> ${CONFIG.bride}`;
-document.querySelector(".wedding-date").textContent =
-  `${CONFIG.dateText} ${CONFIG.timeText}`;
-document.querySelector(".venue-short").textContent = `${CONFIG.venue}`;
 const groomFirstName = CONFIG.groom.length > 1 ? CONFIG.groom.slice(1) : CONFIG.groom;
 const brideFirstName = CONFIG.bride.length > 1 ? CONFIG.bride.slice(1) : CONFIG.bride;
 
@@ -48,12 +44,11 @@ document.querySelector(".parents").innerHTML =
      <span class="parent-line">${CONFIG.brideFather}·${CONFIG.brideMother}의 딸,</span>
      <b class="person-first-name">${brideFirstName}</b>
    </div>`;
-document.querySelector(".date-month").textContent = "2027. 07";
-document.querySelector(".date-day").innerHTML = '10 <span>SATURDAY</span>';
-document.querySelector(".date-time").textContent = CONFIG.timeText;
-document.querySelectorAll(".info-row")[0].querySelector("strong").textContent =
-  `${CONFIG.dateText} ${CONFIG.timeText}`;
-document.querySelectorAll(".info-row")[1].querySelector("strong").textContent = CONFIG.venue;
+
+const infoRows = document.querySelectorAll(".intro-schedule .info-row");
+if (infoRows[0]) infoRows[0].querySelector("strong").textContent = `${CONFIG.dateText} ${CONFIG.timeText}`;
+if (infoRows[1]) infoRows[1].querySelector("strong").textContent = CONFIG.venue;
+
 document.querySelector(".venue-name").textContent = CONFIG.venue;
 document.querySelector(".venue-address").textContent = CONFIG.address;
 document.querySelector(".closing-names").textContent = `${CONFIG.groom} · ${CONFIG.bride}`;
@@ -75,32 +70,39 @@ if (CONFIG.brideAccount) {
   $("#brideCopyBtn").disabled = true;
 }
 
-// 지도 검색 링크
-const query = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
-$("#kakaoMap").href = `https://map.kakao.com/link/search/${query}`;
+// 카카오맵 / 네이버 지도 링크
+const query = encodeURIComponent(`${CONFIG.venue.replace(" · ", " ")} ${CONFIG.address}`);
+const kakaoSearchUrl = `https://map.kakao.com/link/search/${query}`;
+$("#kakaoMap").href = kakaoSearchUrl;
+$("#kakaoMapEmbedLink").href = kakaoSearchUrl;
+$("#kakaoMapTitle").textContent = CONFIG.venue;
+$("#kakaoMapAddress").textContent = CONFIG.address;
 $("#naverMap").href = `https://map.naver.com/p/search/${query}`;
 
-// 인터랙티브 지도 표시 (Leaflet + OpenStreetMap)
-function initWeddingMap() {
+// 카카오맵 SDK 키가 있으면 실제 지도로 렌더링
+function initKakaoMap() {
   const mapEl = $("#weddingMap");
-  if (!mapEl) return;
-  if (typeof window.L === "undefined") {
-    mapEl.textContent = "지도를 불러오는 중 문제가 발생했습니다. 아래 지도 버튼을 이용해 주세요.";
-    return;
-  }
-  const map = window.L.map(mapEl, { scrollWheelZoom: false }).setView(
-    [CONFIG.mapLat, CONFIG.mapLng],
-    16
-  );
-  window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(map);
-  window.L.marker([CONFIG.mapLat, CONFIG.mapLng])
-    .addTo(map)
-    .bindPopup(`<strong>${CONFIG.venue}</strong><br>${CONFIG.address}`)
-    .openPopup();
+  if (!mapEl || !CONFIG.kakaoAppKey) return;
+
+  const script = document.createElement("script");
+  script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(CONFIG.kakaoAppKey)}&autoload=false`;
+  script.onload = () => {
+    if (!window.kakao?.maps) return;
+    window.kakao.maps.load(() => {
+      mapEl.classList.remove("kakaomap-box");
+      mapEl.innerHTML = "";
+      const coords = new window.kakao.maps.LatLng(CONFIG.mapLat, CONFIG.mapLng);
+      const map = new window.kakao.maps.Map(mapEl, { center: coords, level: 3 });
+      const marker = new window.kakao.maps.Marker({ map, position: coords });
+      const infowindow = new window.kakao.maps.InfoWindow({
+        content: `<div style="padding:6px 10px;font-size:12px;">${CONFIG.venue}</div>`
+      });
+      infowindow.open(map, marker);
+    });
+  };
+  document.head.appendChild(script);
 }
-initWeddingMap();
+initKakaoMap();
 
 // 사진 갤러리 라이트박스: 사진 클릭, 이전/다음, ESC 및 배경 클릭 닫기
 const galleryTiles = [...document.querySelectorAll("[data-gallery-index]")];
