@@ -35,10 +35,19 @@ document.querySelector(".couple-names").innerHTML =
 document.querySelector(".wedding-date").textContent =
   `${CONFIG.dateText} ${CONFIG.timeText}`;
 document.querySelector(".venue-short").textContent = `${CONFIG.venue}`;
+const groomFirstName = CONFIG.groom.length > 1 ? CONFIG.groom.slice(1) : CONFIG.groom;
+const brideFirstName = CONFIG.bride.length > 1 ? CONFIG.bride.slice(1) : CONFIG.bride;
+
 document.querySelector(".parents").innerHTML =
-  `<p>${CONFIG.groomFather}·${CONFIG.groomMother}의 아들, <b>${CONFIG.groom}</b></p>
-   <p class="parents-and">그리고</p>
-   <p>${CONFIG.brideFather}·${CONFIG.brideMother}의 딸, <b>${CONFIG.bride}</b></p>`;
+  `<div class="parent-person">
+     <span class="parent-line">${CONFIG.groomFather}·${CONFIG.groomMother}의 아들,</span>
+     <b class="person-first-name">${groomFirstName}</b>
+   </div>
+   <span class="parents-amp" aria-hidden="true">&amp;</span>
+   <div class="parent-person">
+     <span class="parent-line">${CONFIG.brideFather}·${CONFIG.brideMother}의 딸,</span>
+     <b class="person-first-name">${brideFirstName}</b>
+   </div>`;
 document.querySelector(".date-month").textContent = "2027. 07";
 document.querySelector(".date-day").innerHTML = '10 <span>SATURDAY</span>';
 document.querySelector(".date-time").textContent = CONFIG.timeText;
@@ -67,9 +76,9 @@ if (CONFIG.brideAccount) {
 }
 
 // 지도 검색 링크
-const query = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
-$("#kakaoMap").href = `https://map.kakao.com/link/search/${query}`;
-$("#naverMap").href = `https://map.naver.com/p/search/${query}`;
+const  = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
+$("#kakaoMap").href = `https://map.kakao.com/link/search/${}`;
+$("#naverMap").href = `https://map.naver.com/p/search/${}`;
 
 // 인터랙티브 지도 표시 (Leaflet + OpenStreetMap)
 function initWeddingMap() {
@@ -94,7 +103,7 @@ function initWeddingMap() {
 initWeddingMap();
 
 // 사진 갤러리 라이트박스: 사진 클릭, 이전/다음, ESC 및 배경 클릭 닫기
-const galleryTiles = [...document.querySelectorAll("[data-gallery-index]")];
+const galleryTiles = [...document.SelectorAll("[data-gallery-index]")];
 const lightbox = $("#galleryLightbox");
 const lightboxPhoto = $("#lightboxPhoto");
 const lightboxCaption = $("#lightboxCaption");
@@ -156,7 +165,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 // 계좌번호 복사
-document.querySelectorAll(".copy-button").forEach((button) => {
+document.SelectorAll(".copy-button").forEach((button) => {
   button.addEventListener("click", async () => {
     if (!button.dataset.copy) return;
     try {
