@@ -7,7 +7,7 @@
 }
 body { margin: 0; background: #f4eee6; }
 button, input, textarea { font: inherit; }
-.page-shell { width: min(100%, 520px); margin: 0 auto; background: #fbf8f3; min-height: 100vh; box-shadow: 0 0 40px #5e4b3510; }
+.page-shell { position: relative; width: min(100%, 520px); margin: 0 auto; background: #fbf8f3; min-height: 100vh; box-shadow: 0 0 40px #5e4b3510; }
 .hero { padding-bottom: 58px; text-align: center; }
 .hero-photo { height: 570px; }
 .photo-placeholder {
@@ -117,6 +117,24 @@ h1 { font-size: 29px; line-height: 1.7; margin: 26px 0 20px; color: #5d4e42; }
 .closing-photo { height: 300px; }
 footer { padding: 24px 27px 32px; display: grid; gap: 12px; text-align: center; }
 .music-button { border: 0; background: transparent; color: #887767; padding: 10px; font-size: 11px; cursor: pointer; }
+#musicButton.music-button--floating {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 950;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 103, 88, 0.28);
+  background: rgba(251, 248, 243, 0.92);
+  backdrop-filter: blur(8px);
+  color: #5d4e42;
+  box-shadow: 0 4px 14px rgba(81, 70, 62, 0.14);
+  white-space: nowrap;
+}
 footer > p { color: #b2a293; font-size: 9px; letter-spacing: .2em; margin-top: 12px; }
 .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #55483e; color: white; padding: 11px 17px; border-radius: 30px; font-size: 11px; transition: .2s; white-space: nowrap; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
