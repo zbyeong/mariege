@@ -10,7 +10,7 @@ const CONFIG = {
   brideMother: "강지현",
   dateText: "2027년 7월 10일 토요일",
   timeText: "오후 3시",
-  venue: "호PJ 웨딩홀 · 헤스티아홀",
+  venue: "호텔PJ 헤스티아홀(4층)",
   address: "서울특별시 중구 인현동2가 마른내로 71",
   mapLat: 37.5653,
   mapLng: 126.9936,
