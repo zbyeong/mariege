@@ -113,7 +113,7 @@ function loadKakaoMapsSdk(appKey) {
     }
 
     const script = document.createElement("script");
-    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(appKey)}&autoload=false`;
+    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(appKey)}&autoload=false&libraries=services`;
     script.async = true;
     script.dataset.kakaoMapsSdk = "true";
     script.onload = onReady;
@@ -131,19 +131,19 @@ async function initKakaoMap() {
 
   try {
     const maps = await loadKakaoMapsSdk(appKey);
-    const coords = new maps.LatLng(CONFIG.mapLat, CONFIG.mapLng);
+    let currentCoords = new maps.LatLng(CONFIG.mapLat, CONFIG.mapLng);
 
     mapEl.classList.remove("kakaomap-box");
     mapEl.innerHTML = "";
 
     const map = new maps.Map(mapEl, {
-      center: coords,
+      center: currentCoords,
       level: 3
     });
 
     const marker = new maps.Marker({
       map,
-      position: coords
+      position: currentCoords
     });
 
     const infowindow = new maps.InfoWindow({
@@ -157,13 +157,39 @@ async function initKakaoMap() {
 
     infowindow.open(map, marker);
 
+    const applyCoords = (lat, lng) => {
+      currentCoords = new maps.LatLng(Number(lat), Number(lng));
+      console.log("[KakaoMap] 좌표:", lat, lng);
+      map.setCenter(currentCoords);
+      marker.setPosition(currentCoords);
+      infowindow.open(map, marker);
+    };
+
+    if (maps.services?.Geocoder) {
+      const geocoder = new maps.services.Geocoder();
+      geocoder.addressSearch(CONFIG.address, (result, status) => {
+        if (status === maps.services.Status.OK && result[0]) {
+          applyCoords(result[0].y, result[0].x);
+          return;
+        }
+        if (maps.services?.Places) {
+          const places = new maps.services.Places();
+          places.keywordSearch(CONFIG.venue, (placeResult, placeStatus) => {
+            if (placeStatus === maps.services.Status.OK && placeResult[0]) {
+              applyCoords(placeResult[0].y, placeResult[0].x);
+            }
+          });
+        }
+      });
+    }
+
     maps.event.addListener(marker, "click", () => {
       infowindow.open(map, marker);
     });
 
     window.addEventListener("resize", () => {
       map.relayout();
-      map.setCenter(coords);
+      map.setCenter(currentCoords);
     });
   } catch (error) {
     console.error("[KakaoMap]", error);
