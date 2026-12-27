@@ -14,8 +14,8 @@ const CONFIG = {
   address: "서울특별시 중구 인현동2가 마른내로 71",
   mapLat: 37.5653,
   mapLng: 126.9936,
-  // Vercel 환경변수 VITE_KAKAO_APP_KEY가 있으면 우선 사용하고, 없으면 아래 문자열을 사용합니다.
-  kakaoAppKey: import.meta.env?.VITE_KAKAO_APP_KEY || "",
+  // Vercel 환경변수 VITE_KAKAO_APP_KEY가 있으면 우선 사용하고, 없으면 아래 키를 사용합니다.
+  kakaoAppKey: import.meta.env?.VITE_KAKAO_APP_KEY || "f7985ec1c5626b3c8662f820fae6b693",
   groomAccount: "국민은행 079802-04-247722",
   brideAccount: "", // 추후 입력
   // public/music.mp3 파일을 넣으면 재생할 수 있습니다.
@@ -174,7 +174,7 @@ async function initKakaoMap() {
         }
         if (maps.services?.Places) {
           const places = new maps.services.Places();
-          places.keywordSearch(CONFIG.venue, (placeResult, placeStatus) => {
+          places.keywordSearch("호텔PJ 명동", (placeResult, placeStatus) => {
             if (placeStatus === maps.services.Status.OK && placeResult[0]) {
               applyCoords(placeResult[0].y, placeResult[0].x);
             }
