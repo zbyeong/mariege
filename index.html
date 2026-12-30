@@ -89,16 +89,49 @@
         </section>
 
         <section class="section account-section">
-          <p class="section-kicker">GIFT</p>
+          <p class="section-kicker">ACCOUNT</p>
           <h2>마음 전하실 곳</h2>
-          <p class="subcopy">축하의 마음을 전해주실 분들을 위해<br>계좌번호를 안내드립니다.</p>
-          <div class="account-card">
-            <div><span>신랑측</span><strong id="groomAccountText">국민은행 079802-04-247722</strong><small id="groomOwnerText">예금주 박영집</small></div>
-            <button id="groomCopyBtn" class="copy-button" type="button" data-copy="국민은행 079802-04-247722">복사</button>
+
+          <div class="account-accordion">
+            <button
+              type="button"
+              class="account-toggle"
+              aria-expanded="false"
+              aria-controls="groomAccountPanel"
+            >
+              <span>신랑에게 마음 전하기</span>
+              <span class="account-toggle__icon" aria-hidden="true">+</span>
+            </button>
+            <div id="groomAccountPanel" class="account-panel" hidden>
+              <div class="account-card">
+                <div>
+                  <strong id="groomAccountText"></strong>
+                  <span id="groomOwnerText"></span>
+                </div>
+                <button type="button" id="groomCopyBtn" class="copy-button" data-copy="">복사</button>
+              </div>
+            </div>
           </div>
-          <div class="account-card">
-            <div><span>신부측</span><strong id="brideAccountText">추후 안내 예정</strong><small id="brideOwnerText">계좌번호 준비 중입니다</small></div>
-            <button id="brideCopyBtn" class="copy-button" type="button" disabled>복사</button>
+
+          <div class="account-accordion">
+            <button
+              type="button"
+              class="account-toggle"
+              aria-expanded="false"
+              aria-controls="brideAccountPanel"
+            >
+              <span>신부에게 마음 전하기</span>
+              <span class="account-toggle__icon" aria-hidden="true">+</span>
+            </button>
+            <div id="brideAccountPanel" class="account-panel" hidden>
+              <div class="account-card">
+                <div>
+                  <strong id="brideAccountText"></strong>
+                  <span id="brideOwnerText"></span>
+                </div>
+                <button type="button" id="brideCopyBtn" class="copy-button" data-copy="">복사</button>
+              </div>
+            </div>
           </div>
         </section>
 
