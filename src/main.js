@@ -76,6 +76,19 @@ if (CONFIG.brideAccount) {
   $("#brideCopyBtn").disabled = true;
 }
 
+// 신랑/신부 계좌 아코디언 토글
+document.querySelectorAll(".account-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const panelId = button.getAttribute("aria-controls");
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isExpanded));
+    panel.hidden = isExpanded;
+  });
+});
+
 // 카카오맵 / 네이버 지도 링크
 const kakaoQuery = encodeURIComponent("PJ호텔예식장");
 const naverQuery = encodeURIComponent("PJ호텔 웨딩홀");
