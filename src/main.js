@@ -25,6 +25,7 @@ const CONFIG = {
 const $ = (selector) => document.querySelector(selector);
 const toast = (message) => {
   const el = $("#toast");
+  if (!el) return;
   el.textContent = message;
   el.classList.add("show");
   window.setTimeout(() => el.classList.remove("show"), 2200);
@@ -40,52 +41,87 @@ document.title = `${CONFIG.groom} ♥ ${CONFIG.bride} 결혼합니다`;
 const groomFirstName = CONFIG.groom.length > 1 ? CONFIG.groom.slice(1) : CONFIG.groom;
 const brideFirstName = CONFIG.bride.length > 1 ? CONFIG.bride.slice(1) : CONFIG.bride;
 
-document.querySelector(".parents").innerHTML =
-  `<div class="parent-person">
-     <span class="parent-line">${CONFIG.groomFather}·${CONFIG.groomMother}의 아들,</span>
-     <b class="person-first-name">${groomFirstName}</b>
-   </div>
-   <span class="parents-amp" aria-hidden="true">&amp;</span>
-   <div class="parent-person">
-     <span class="parent-line">${CONFIG.brideFather}·${CONFIG.brideMother}의 딸,</span>
-     <b class="person-first-name">${brideFirstName}</b>
-   </div>`;
+const parentsEl = $(".parents");
+if (parentsEl) {
+  parentsEl.innerHTML =
+    `<div class="parent-person">
+       <span class="parent-line">${CONFIG.groomFather}·${CONFIG.groomMother}의 아들,</span>
+       <b class="person-first-name">${groomFirstName}</b>
+     </div>
+     <span class="parents-amp" aria-hidden="true">&amp;</span>
+     <div class="parent-person">
+       <span class="parent-line">${CONFIG.brideFather}·${CONFIG.brideMother}의 딸,</span>
+       <b class="person-first-name">${brideFirstName}</b>
+     </div>`;
+}
 
 const infoRows = document.querySelectorAll(".intro-schedule .info-row");
-if (infoRows[0]) infoRows[0].querySelector("strong").textContent = `${CONFIG.dateText} ${CONFIG.timeText}`;
-if (infoRows[1]) infoRows[1].querySelector("strong").textContent = CONFIG.venue;
+if (infoRows[0]?.querySelector("strong")) infoRows[0].querySelector("strong").textContent = `${CONFIG.dateText} ${CONFIG.timeText}`;
+if (infoRows[1]?.querySelector("strong")) infoRows[1].querySelector("strong").textContent = CONFIG.venue;
 
-document.querySelector(".venue-name").textContent = CONFIG.venue;
-document.querySelector(".venue-address").textContent = CONFIG.address;
-document.querySelector(".closing-names").textContent = `${CONFIG.groom} · ${CONFIG.bride}`;
+const venueNameEl = $(".venue-name");
+const venueAddressEl = $(".venue-address");
+const closingNamesEl = $(".closing-names");
+if (venueNameEl) venueNameEl.textContent = CONFIG.venue;
+if (venueAddressEl) venueAddressEl.textContent = CONFIG.address;
+if (closingNamesEl) closingNamesEl.textContent = `${CONFIG.groom} · ${CONFIG.bride}`;
 
-// 계좌번호 연동
-$("#groomAccountText").textContent = CONFIG.groomAccount;
-$("#groomOwnerText").textContent = `예금주 ${CONFIG.groom}`;
-$("#groomCopyBtn").dataset.copy = CONFIG.groomAccount;
+// 계좌번호 연동 (요소 누락 시에도 이후 스크립트가 중단되지 않도록 가드)
+const groomAccountText = $("#groomAccountText");
+const groomOwnerText = $("#groomOwnerText");
+const groomCopyBtn = $("#groomCopyBtn");
+if (groomAccountText) groomAccountText.textContent = CONFIG.groomAccount;
+if (groomOwnerText) groomOwnerText.textContent = `예금주 ${CONFIG.groom}`;
+if (groomCopyBtn) groomCopyBtn.dataset.copy = CONFIG.groomAccount;
 
+const brideAccountText = $("#brideAccountText");
+const brideOwnerText = $("#brideOwnerText");
+const brideCopyBtn = $("#brideCopyBtn");
 if (CONFIG.brideAccount) {
-  $("#brideAccountText").textContent = CONFIG.brideAccount;
-  $("#brideOwnerText").textContent = `예금주 ${CONFIG.bride}`;
-  $("#brideCopyBtn").dataset.copy = CONFIG.brideAccount;
-  $("#brideCopyBtn").disabled = false;
+  if (brideAccountText) brideAccountText.textContent = CONFIG.brideAccount;
+  if (brideOwnerText) brideOwnerText.textContent = `예금주 ${CONFIG.bride}`;
+  if (brideCopyBtn) {
+    brideCopyBtn.dataset.copy = CONFIG.brideAccount;
+    brideCopyBtn.disabled = false;
+  }
 } else {
-  $("#brideAccountText").textContent = "추후 안내 예정";
-  $("#brideOwnerText").textContent = "계좌번호 준비 중입니다";
-  $("#brideCopyBtn").dataset.copy = "";
-  $("#brideCopyBtn").disabled = true;
+  if (brideAccountText) brideAccountText.textContent = "추후 안내 예정";
+  if (brideOwnerText) brideOwnerText.textContent = "계좌번호 준비 중입니다";
+  if (brideCopyBtn) {
+    brideCopyBtn.dataset.copy = "";
+    brideCopyBtn.disabled = true;
+  }
 }
+
+// 신랑/신부 계좌 아코디언 토글
+document.querySelectorAll(".account-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const panelId = button.getAttribute("aria-controls");
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isExpanded));
+    panel.hidden = isExpanded;
+  });
+});
 
 // 카카오맵 / 네이버 지도 링크
 const kakaoQuery = encodeURIComponent("PJ호텔예식장");
 const naverQuery = encodeURIComponent("PJ호텔 웨딩홀");
-
 const kakaoSearchUrl = `https://map.kakao.com/link/search/${kakaoQuery}`;
-$("#kakaoMap").href = kakaoSearchUrl;
-$("#kakaoMapEmbedLink").href = kakaoSearchUrl;
-$("#kakaoMapTitle").textContent = CONFIG.venue;
-$("#kakaoMapAddress").textContent = CONFIG.address;
-$("#naverMap").href = `https://map.naver.com/p/search/${naverQuery}`;
+
+const kakaoMapEl = $("#kakaoMap");
+const kakaoMapEmbedLinkEl = $("#kakaoMapEmbedLink");
+const kakaoMapTitleEl = $("#kakaoMapTitle");
+const kakaoMapAddressEl = $("#kakaoMapAddress");
+const naverMapEl = $("#naverMap");
+
+if (kakaoMapEl) kakaoMapEl.href = kakaoSearchUrl;
+if (kakaoMapEmbedLinkEl) kakaoMapEmbedLinkEl.href = kakaoSearchUrl;
+if (kakaoMapTitleEl) kakaoMapTitleEl.textContent = CONFIG.venue;
+if (kakaoMapAddressEl) kakaoMapAddressEl.textContent = CONFIG.address;
+if (naverMapEl) naverMapEl.href = `https://map.naver.com/p/search/${naverQuery}`;
 
 // 카카오맵 SDK로 지도·마커·인포윈도우 즉시 렌더링
 let kakaoSdkPromise = null;
@@ -221,6 +257,7 @@ const galleryPhotos = [
 ];
 
 function showGalleryPhoto(index) {
+  if (!lightboxPhoto || !lightboxCaption) return;
   activeGalleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
   const photo = galleryPhotos[activeGalleryIndex];
   lightboxPhoto.style.backgroundImage = photo.src ? `url("${photo.src}")` : "";
@@ -232,14 +269,16 @@ function showGalleryPhoto(index) {
   galleryTiles.forEach((tile, i) => tile.setAttribute("aria-pressed", String(i === activeGalleryIndex)));
 }
 function openGallery(index, trigger) {
+  if (!lightbox) return;
   lastFocusedGalleryTile = trigger;
   showGalleryPhoto(index);
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-active");
-  $(".lightbox-close").focus();
+  $(".lightbox-close")?.focus();
 }
 function closeGallery() {
+  if (!lightbox) return;
   lightbox.classList.remove("is-open");
   lightbox.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lightbox-active");
@@ -248,14 +287,14 @@ function closeGallery() {
 galleryTiles.forEach((tile) => {
   tile.addEventListener("click", () => openGallery(Number(tile.dataset.galleryIndex), tile));
 });
-$(".lightbox-close").addEventListener("click", closeGallery);
-$(".lightbox-prev").addEventListener("click", () => showGalleryPhoto(activeGalleryIndex - 1));
-$(".lightbox-next").addEventListener("click", () => showGalleryPhoto(activeGalleryIndex + 1));
-lightbox.addEventListener("click", (event) => {
+$(".lightbox-close")?.addEventListener("click", closeGallery);
+$(".lightbox-prev")?.addEventListener("click", () => showGalleryPhoto(activeGalleryIndex - 1));
+$(".lightbox-next")?.addEventListener("click", () => showGalleryPhoto(activeGalleryIndex + 1));
+lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) closeGallery();
 });
 document.addEventListener("keydown", (event) => {
-  if (!lightbox.classList.contains("is-open")) return;
+  if (!lightbox?.classList.contains("is-open")) return;
   if (event.key === "Escape") closeGallery();
   if (event.key === "ArrowLeft") showGalleryPhoto(activeGalleryIndex - 1);
   if (event.key === "ArrowRight") showGalleryPhoto(activeGalleryIndex + 1);
@@ -288,7 +327,9 @@ function getSupabaseHeaders(extra = {}) {
 }
 
 function renderGuestbookEntries(entries) {
-  $("#guestbookList").innerHTML = entries.map((entry) => `
+  const listEl = $("#guestbookList");
+  if (!listEl) return;
+  listEl.innerHTML = entries.map((entry) => `
     <article class="guest-entry">
       <strong>${escapeHtml(entry.name)}</strong>
       <p>${escapeHtml(entry.message).replaceAll("\n", "<br>")}</p>
@@ -298,8 +339,9 @@ function renderGuestbookEntries(entries) {
 }
 
 async function loadGuestbook() {
+  const listEl = $("#guestbookList");
   if (!GUESTBOOK_ENDPOINT || !SUPABASE_KEY) {
-    $("#guestbookList").innerHTML = `<p class="guestbook-notice">Supabase 환경변수가 아직 연결되지 않았습니다.</p>`;
+    if (listEl) listEl.innerHTML = `<p class="guestbook-notice">Supabase 환경변수가 아직 연결되지 않았습니다.</p>`;
     return;
   }
 
@@ -317,10 +359,10 @@ async function loadGuestbook() {
   }
 }
 
-$("#guestbookForm").addEventListener("submit", async (event) => {
+$("#guestbookForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const name = $("#guestName").value.trim();
-  const message = $("#guestMessage").value.trim();
+  const name = $("#guestName")?.value.trim() || "";
+  const message = $("#guestMessage")?.value.trim() || "";
   if (!name || !message) return;
 
   if (!GUESTBOOK_ENDPOINT || !SUPABASE_KEY) {
@@ -335,7 +377,7 @@ $("#guestbookForm").addEventListener("submit", async (event) => {
       body: JSON.stringify({ name, message })
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    $("#guestbookForm").reset();
+    $("#guestbookForm")?.reset();
     await loadGuestbook();
     toast("축하 메시지를 저장했습니다.");
   } catch (error) {
@@ -347,7 +389,7 @@ $("#guestbookForm").addEventListener("submit", async (event) => {
 loadGuestbook();
 
 // 공유: 모바일 공유 메뉴 우선, 미지원 브라우저는 링크 복사
-$("#shareButton").addEventListener("click", async () => {
+$("#shareButton")?.addEventListener("click", async () => {
   const shareData = {
     title: `${CONFIG.groom} ♥ ${CONFIG.bride} 결혼합니다`,
     text: `${CONFIG.dateText} ${CONFIG.timeText} · ${CONFIG.venue}`,
@@ -382,7 +424,7 @@ function detachUnlockListeners() {
 }
 
 async function startMusic() {
-  if (!CONFIG.musicUrl) return false;
+  if (!CONFIG.musicUrl || !audio) return false;
   if (audio.getAttribute("src") !== CONFIG.musicUrl) {
     audio.src = CONFIG.musicUrl;
   }
@@ -399,7 +441,7 @@ async function startMusic() {
 }
 
 async function unlockMusic() {
-  if (userPausedMusic || !CONFIG.musicUrl) return;
+  if (userPausedMusic || !CONFIG.musicUrl || !audio) return;
   if (!audio.paused) {
     detachUnlockListeners();
     return;
@@ -407,7 +449,7 @@ async function unlockMusic() {
   await startMusic();
 }
 
-if (CONFIG.musicUrl) {
+if (CONFIG.musicUrl && audio) {
   audio.src = CONFIG.musicUrl;
   audio.preload = "auto";
 
@@ -425,7 +467,7 @@ if (CONFIG.musicUrl) {
 
 musicButton?.addEventListener("click", async (event) => {
   event.stopPropagation();
-  if (!CONFIG.musicUrl) {
+  if (!CONFIG.musicUrl || !audio) {
     toast("public 폴더에 음악 파일을 넣고 CONFIG.musicUrl을 설정해 주세요.");
     return;
   }
