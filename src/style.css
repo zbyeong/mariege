@@ -139,7 +139,44 @@ h2 { font-family: "Gowun Batang", serif; font-weight: 400; }
 .button-row { display: flex; gap: 8px; }
 .outline-button { flex: 1; padding: 13px; border: 1px solid #d7cabc; color: #756457; text-decoration: none; font-size: 12px; }
 .map-note, .guestbook-notice { font-size: 10px; line-height: 1.7; color: #a39487; }
-.account-card { display: flex; justify-content: space-between; align-items: center; text-align: left; background: #f6f1eb; padding: 17px; margin-top: 10px; }
+
+/* 계좌 아코디언 */
+.account-accordion {
+  margin-top: 10px;
+  background: #f6f1eb;
+  border: 1px solid #e6ddd3;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.account-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 17px;
+  border: 0;
+  background: transparent;
+  color: #51463e;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.account-toggle__icon {
+  font-size: 18px;
+  line-height: 1;
+  color: #8d7a69;
+  transition: transform .2s ease;
+}
+.account-toggle[aria-expanded="true"] .account-toggle__icon {
+  transform: rotate(45deg);
+}
+.account-panel {
+  padding: 0 17px 16px;
+  border-top: 1px solid #e9e0d5;
+}
+
+.account-card { display: flex; justify-content: space-between; align-items: center; text-align: left; background: #fbf8f3; padding: 14px 15px; margin-top: 12px; border-radius: 4px; }
 .account-card div { display: grid; gap: 5px; }
 .account-card span, .account-card small { color: #968576; font-size: 10px; }
 .account-card strong { font-size: 12px; font-weight: 500; }
